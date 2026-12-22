@@ -58,10 +58,10 @@ No additional configuration forms are required -- the module works out of the bo
 
 ```
 drupal_ai_content_impact_analyzer/
-  drupal_ai_content_impact_analyzer.info.yml    # Module metadata
-  drupal_ai_content_impact_analyzer.services.yml # Service definitions
-  drupal_ai_content_impact_analyzer.routing.yml  # Dashboard route
-  drupal_ai_content_impact_analyzer.module       # Hook implementations
+  ai_content_impact_analyzer.info.yml    # Module metadata
+  ai_content_impact_analyzer.services.yml # Service definitions
+  ai_content_impact_analyzer.routing.yml  # Dashboard route
+  ai_content_impact_analyzer.module       # Hook implementations
   src/
     Service/
       ImpactScorer.php          # Core scoring engine (6 dimensions)

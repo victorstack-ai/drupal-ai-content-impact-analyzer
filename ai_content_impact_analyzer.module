@@ -10,21 +10,21 @@ use Drupal\Core\Entity\EntityInterface;
 /**
  * Implements hook_entity_insert().
  */
-function drupal_ai_content_impact_analyzer_entity_insert(EntityInterface $entity) {
-  _drupal_ai_content_impact_analyzer_check($entity);
+function ai_content_impact_analyzer_entity_insert(EntityInterface $entity) {
+  _ai_content_impact_analyzer_check($entity);
 }
 
 /**
  * Implements hook_entity_update().
  */
-function drupal_ai_content_impact_analyzer_entity_update(EntityInterface $entity) {
-  _drupal_ai_content_impact_analyzer_check($entity);
+function ai_content_impact_analyzer_entity_update(EntityInterface $entity) {
+  _ai_content_impact_analyzer_check($entity);
 }
 
 /**
  * Helper to check impact on save.
  */
-function _drupal_ai_content_impact_analyzer_check(EntityInterface $entity) {
+function _ai_content_impact_analyzer_check(EntityInterface $entity) {
   if ($entity->getEntityTypeId() !== 'node' || !$entity->hasField('body')) {
     return;
   }

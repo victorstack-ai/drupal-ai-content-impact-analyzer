@@ -45,7 +45,7 @@ class DashboardController extends ControllerBase {
   public static function create(ContainerInterface $container) {
     return new static(
       $container->get('ai_content_impact_analyzer.impact_scorer'),
-      $container->get('entity_type_manager')
+      $container->get('entity_type.manager')
     );
   }
 
@@ -73,7 +73,9 @@ class DashboardController extends ControllerBase {
     $rows = [];
 
     foreach ($nodes as $node) {
-      $analysis = $this->impactScorer->calculateScore($node->getTitle() . ' ' . $node->get('body')->value);
+      // Some content types have no body field.
+      $body = $node->hasField('body') ? $node->get('body')->value : '';
+      $analysis = $this->impactScorer->calculateScore($node->getTitle() . ' ' . $body);
       $rows[] = [
         $node->id(),
         $node->label(),
